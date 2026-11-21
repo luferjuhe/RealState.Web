@@ -25,9 +25,9 @@ namespace RealState.Web.Controllers
 
         public async Task<IActionResult> LogOut()
         {
-            await HttpContext.SignOutAsync("Restaurant.Web");
+            await HttpContext.SignOutAsync("RealState.Web");
 
-            return RedirectToAction("Login", "Login");
+            return RedirectToAction("Login", "Account");
         }
 
         [AllowAnonymous]

@@ -93,3 +93,62 @@ body {
 .divider-text {
     font-size: 0.8rem;
 }
+
+/* Efecto cristal esmerilado al hacer scroll en el navbar sticky */
+.uk-navbar-sticky {
+    background-color: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Hover suave y redondeado en los ítems enriquecidos del dropdown */
+.uk-navbar-dropdown-nav li a {
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    .uk-navbar-dropdown-nav li a:hover {
+        background-color: #f4f6f9;
+    }
+
+/* Indicador moderno en el enlace activo del menú desktop */
+.uk-navbar-nav > li.uk-active > a {
+    color: #1e87f0 !important;
+    font-weight: 600;
+    position: relative;
+}
+
+    .uk-navbar-nav > li.uk-active > a::after {
+        content: "";
+        position: absolute;
+        bottom: 12px;
+        left: 15px;
+        right: 15px;
+        height: 2px;
+        background-color: #1e87f0;
+        border-radius: 2px;
+    }
+
+/* Dimensiones de los contenedores dropdown */
+.navbar-dropdown-modules {
+    width: 340px;
+}
+
+.navbar-dropdown-notifications {
+    width: 300px;
+}
+
+/* Badge de notificaciones y Avatar circular */
+.navbar-notification-badge {
+    font-size: 10px;
+    min-width: 16px;
+    height: 16px;
+    margin-left: -6px;
+    margin-top: -12px;
+}
+
+.navbar-user-avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 13px;
+}
