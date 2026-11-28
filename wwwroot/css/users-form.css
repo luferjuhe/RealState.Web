@@ -1,0 +1,83 @@
+﻿/* Tarjeta principal del formulario */
+.user-form-card {
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+    /* Inputs con estilo limpio y foco suave */
+    .user-form-card .uk-input,
+    .user-form-card .uk-select {
+        border-radius: 8px;
+        background-color: #f8fafc;
+        border-color: #e2e8f0;
+        transition: all 0.2s ease;
+    }
+
+        .user-form-card .uk-input:focus,
+        .user-form-card .uk-select:focus {
+            background-color: #ffffff;
+            border-color: #1e87f0;
+            box-shadow: 0 0 0 3px rgba(30, 135, 240, 0.12);
+        }
+
+/* Tarjetas interactivas para selección de Rol */
+.role-selector-card {
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: #ffffff;
+    display: block;
+    position: relative;
+}
+
+    .role-selector-card:hover {
+        border-color: #cbd5e1;
+        background-color: #f8fafc;
+    }
+
+/* Estado seleccionado cuando el radio button interno está marcado */
+.role-radio-input:checked + .role-selector-card {
+    border-color: #1e87f0;
+    background-color: #f0f7ff;
+    box-shadow: 0 4px 12px rgba(30, 135, 240, 0.08);
+}
+
+    .role-radio-input:checked + .role-selector-card .role-check-icon {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+.role-check-icon {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    color: #1e87f0;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: all 0.2s ease;
+}
+
+/* Indicador de seguridad de contraseña */
+.password-strength-bar {
+    height: 5px;
+    border-radius: 999px;
+    background-color: #e2e8f0;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.password-strength-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+/* Mensajes de error de validación Razor */
+.field-validation-error {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}

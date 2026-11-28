@@ -20,7 +20,7 @@ namespace RealState.Web.Controllers
         }
 
         // GET: UsersController/Create
-        public ActionResult Create()
+        public ActionResult Add()
         {
             return View();
         }
@@ -28,58 +28,47 @@ namespace RealState.Web.Controllers
         // POST: UsersController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public async Task<ActionResult> Add(UserViewModel vm)
         {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
+            await svc.AddUserAsync(vm);
+
+            return RedirectToAction("Index");
         }
 
         // GET: UsersController/Edit/5
-        public ActionResult Edit(int id)
+        public async Task<ActionResult> Edit(int id)
         {
-            return View();
+            UserViewModel user = await svc.GetUserById(id);
+
+            return View(user);
         }
 
         // POST: UsersController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
+        public async Task<ActionResult> Edit(UserViewModel vm)
         {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
+            await svc.UpdateUserAsync(vm);
+
+            return RedirectToAction("Index");
         }
 
         // GET: UsersController/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
+        //public async Task<ActionResult> Delete(int id)
+        //{
+        //    await svc.DeleteUserAsync(id);
+
+        //    return RedirectToAction("Index");
+        //}
 
         // POST: UsersController/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
+        public async Task<ActionResult> Delete(int id)
         {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
+            await svc.DeleteUserAsync(id);
+
+            return RedirectToAction("Index");
         }
     }
 }

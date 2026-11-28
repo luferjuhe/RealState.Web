@@ -27,6 +27,7 @@ namespace RealState.Web.Services
                 UserName = vm.UserName,
                 Password = vm.Password,
                 CreationDate = DateTime.Now,
+                Email = vm.Email,
                 CreationUserId = vm.CreationUserId
             };
 
@@ -63,6 +64,8 @@ namespace RealState.Web.Services
                 }
             }
 
+            users = users.Where(u => u.InactiveDate == null);
+
             model.Users = mapper.Map<List<UserViewModel>>(await users.ToListAsync());
 
             return model;
@@ -78,6 +81,7 @@ namespace RealState.Web.Services
                 user.UserName = vm.UserName;
                 user.Password = vm.Password;
                 user.InactiveDate = vm.InactiveDate;
+                user.Email = vm.Email;
 
                 await ctx.SaveChangesAsync();
             }
